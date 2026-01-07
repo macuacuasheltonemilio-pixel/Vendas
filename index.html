@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Max Man - Moçambique</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f4; text-align: center; padding: 10px; }
+        .card { background: white; max-width: 450px; margin: auto; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .product-img { max-width: 100%; border-radius: 10px; image-rendering: -webkit-optimize-contrast; }
+        .price { color: #e44d26; font-size: 24px; font-weight: bold; margin: 10px 0; }
+        label { display: block; text-align: left; margin-top: 10px; font-weight: bold; color: #333; }
+        input, select { width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+        .btn { background: #25d366; color: white; padding: 18px; width: 100%; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; margin-top: 25px; transition: 0.3s; }
+        .btn:hover { background: #128c7e; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <img src="https://i.ibb.co/6Jfj2nDv/IMG-20251205-WA0001.jpg" class="product-img">
+    
+    <h2 style="color: #0047ab;">Max Man</h2>
+    <p class="price">999 Mt</p>
+
+    <form>
+        <label>Província:</label>
+        <select id="provincia">
+            <option>Maputo Cidade</option>
+            <option>Matola</option>
+            <option>Beira</option>
+            <option>Tete</option>
+            <option value="Nampula">Nampula</option>
+            <option value="Pemba">Pemba</option>
+        </select>
+        
+        <label>Bairro e Morada:</label>
+        <input type="text" id="bairro" placeholder="Ex: Bairro Central, Rua X" required>
+        
+        <label>Número de Chamadas:</label>
+        <input type="tel" id="telefone" placeholder="834499071" required>
+        
+        <label>Hora de Entrega:</label>
+        <input type="time" id="hora" required>
+
+        <button type="button" class="btn" onclick="enviarPedido()">
+            ENVIAR PEDIDO VIA WHATSAPP
+        </button>
+    </form>
+</div>
+
+<script>
+    function enviarPedido() {
+        const nrWhatsApp = "258834499071";
+        const prov = document.getElementById('provincia').value;
+        const bairro = document.getElementById('bairro').value;
+        const phone = document.getElementById('telefone').value;
+        const hora = document.getElementById('hora').value;
+        
+        // Verifica se os campos estão preenchidos
+        if(!bairro || !phone || !hora) {
+            alert("Por favor, preencha todos os campos!");
+            return;
+        }
+
+        const msg = `*NOVO PEDIDO MAX MAN*%0A%0A📍 Província: ${prov}%0A🏠 Bairro: ${bairro}%0A📞 Tel: ${phone}%0A⏰ Hora: ${hora}%0A💰 Preço: 999 Mt`;
+        
+        // MUDANÇA AQUI: Agora abre em nova aba para o CodePen não bloquear
+        window.open(`https://wa.me/${nrWhatsApp}?text=${msg}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
